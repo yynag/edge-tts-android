@@ -10,6 +10,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+private val speakerJson = Json { ignoreUnknownKeys = true }
+
 class SpeakerManager {
     suspend fun list(): Result<List<SpeakerInfo>> {
         val client = HttpClient(CIO) {}
@@ -42,7 +44,7 @@ class SpeakerManager {
 
         client.close()
 
-        val obj = Json.decodeFromString<List<SpeakerInfo>>(res.bodyAsText())
+        val obj = speakerJson.decodeFromString<List<SpeakerInfo>>(res.bodyAsText())
         return Result.success(obj)
     }
 
